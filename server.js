@@ -24,7 +24,7 @@ app.listen(port, () => {
   console.log(`Server is running on port ${port}`);
 });
 
-mongoose.connect('mongodb://localhost:27017/facebook', {
+mongoose.connect('mongodb://localhost:27017/Facebook', {
   useNewUrlParser: true,
   useUnifiedTopology: true,
 });
