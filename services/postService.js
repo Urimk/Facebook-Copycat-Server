@@ -1,5 +1,9 @@
 const Post = require('../models/postModel');
 const User = require('../models/userModel');
+const { getUserById } = require('./userService');
+
+// Counter for generating unique post IDs
+let postIdCounter = 1;
 
 const getPosts = async (userId) => {
   try {
@@ -16,12 +20,13 @@ const getPosts = async (userId) => {
 
 const createPost = async (userId, content, img) => {
   try {
-    const user = await User.findById(userId);
+    const user = await getUserById(userId);
     if (!user) {
       throw { status: 404, error: 'User not found' };
     }
 
     const newPost = new Post({
+      postId: postIdCounter++, 
       authorId: user.userId,
       authorName: user.userName,
       authorPfp: user.userPfp,

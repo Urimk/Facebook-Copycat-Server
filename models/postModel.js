@@ -4,7 +4,7 @@ const postSchema = new mongoose.Schema({
     postId: { type: Number, required: true, unique: true },
     likes: { type: Number, default: 0 },
     shares: { type: Number, default: 0 },
-    authorId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+    authorId: { type: Number, required: true },
     authorName: { type: String, required: true },
     content: { type: String, required: true },
     authorPfp: { type: String },

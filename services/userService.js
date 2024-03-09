@@ -1,5 +1,6 @@
 const User = require('../models/userModel');
 const jwt = require('jsonwebtoken');
+const { secret } = require('../authMiddleware');
 
 // Counter for generating unique user IDs
 let userIdCounter = 1;
@@ -41,7 +42,7 @@ const loginUser = async ({ userName, userPass }) => {
     }
 
     // Generate a JWT
-    const token = jwt.sign({ userId: user.userId }, 'your-secret-key', { expiresIn: '1h' });
+    const token = jwt.sign({ userId: user.userId }, secret , { expiresIn: '1h' });
 
     return { token };
   } catch (error) {
