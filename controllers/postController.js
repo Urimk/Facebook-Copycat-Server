@@ -2,14 +2,17 @@ const postService = require('../services/postService');
 
 const getPosts = async (req, res) => {
   try {
-    const { userId } = req.userId;
+    const userId = req.headers.userid; 
     const posts = await postService.getPosts(userId);
+
     res.json(posts);
   } catch (error) {
     console.error(error);
     res.status(error.status || 500).json({ error: 'Internal Server Error' });
   }
 };
+
+
 
 const createPost = async (req, res) => {
   try {

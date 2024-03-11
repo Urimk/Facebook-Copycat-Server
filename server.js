@@ -21,9 +21,9 @@ app.use(express.urlencoded({ extended: true }));
 });*/
 
 
-app.use('/api/users', postRoutes);
+app.use('/api/posts', postRoutes);
 app.use('/api/users', userRoutes);
-app.use('/api/friends', friendRoutes);
+app.use('/api/users', friendRoutes);
 //HACK!!!!!!! THINK OF A BETTER WAY
 app.use('/api/', userRoutes);
 

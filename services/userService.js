@@ -69,11 +69,21 @@ const getUserById = async (userId) => {
       throw new Error('User not found');
     }
 
+    // Ensure friends and friendRequests are initialized as empty arrays
+    if (!user.friends) {
+      user.friends = [];
+    }
+
+    if (!user.friendRequests) {
+      user.friendRequests = [];
+    }
+
     return user;
   } catch (error) {
     throw error;
   }
 };
+
 
 // Update user details by ID
 const updateUser = async (userId, updatedDetails) => {
