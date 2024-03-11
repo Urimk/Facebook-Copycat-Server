@@ -1,6 +1,8 @@
 const express = require('express');
 const router = express.Router();
 const userController = require('../controllers/userController');
+const postController = require('../controllers/postController');
+const authMiddleware = require('../authMiddleware');
 
 // User registration
 router.post('/', userController.createUser);
@@ -16,7 +18,15 @@ router.patch('/:id', userController.updateUser);
 
 // Delete a user by ID
 router.delete('/:id', userController.deleteUser);
-  
+
+// Create a new post for a user
+router.post('/:id/posts/', authMiddleware.verifyToken, postController.createPost);
+
+// Update an existing post
+router.patch('/:id/posts/:pid', authMiddleware.verifyToken, postController.updatePost);
+
+// Delete a post
+router.delete('/:id/posts/:pid', authMiddleware.verifyToken, postController.deletePost);
   
 
 module.exports = router;

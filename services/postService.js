@@ -7,16 +7,45 @@ let postIdCounter = 1;
 
 const getPosts = async (userId) => {
   try {
-    const user = await User.findById(userId).populate('friends', 'userId');
-    const friendIds = user.friends.map(friend => friend.userId);
-    const posts = await Post.find({ authorId: { $in: [...friendIds, userId] } })
+    const user = await getUserById(userId);
+    if (!user) {
+      throw { status: 404, error: 'User not found' };
+    }
+
+    const friendIds = user.friends ? user.friends.map(friend => friend.userId) : [];
+
+    let posts = [];
+
+    if (friendIds.length > 0) {
+      // If there are friends, return 20 posts of friends
+      const friendPosts = await Post.find({ authorId: { $in: friendIds } })
+        .sort({ postTime: -1 })
+        .limit(20);
+
+      // Check if friendPosts is not undefined before concatenating
+      if (friendPosts) {
+        posts = posts.concat(friendPosts);
+      }
+    }
+
+    // Additionally, get 5 latest posts of users who are not friends
+    const nonFriendPosts = await Post.find({ authorId: { $nin: [...friendIds, userId] } })
       .sort({ postTime: -1 })
-      .limit(20);
+      .limit(5);
+
+    // Check if nonFriendPosts is not undefined before concatenating
+    if (nonFriendPosts) {
+      posts = posts.concat(nonFriendPosts);
+    }
+
     return posts;
   } catch (error) {
     throw error;
   }
 };
+
+
+
 
 const createPost = async (userId, content, img) => {
   try {
@@ -55,42 +84,34 @@ const createPost = async (userId, content, img) => {
 };
 
 
-const updatePost = async (userId, postId, content, img, edited) => {
+const updatePost = async (postId, content, img, edited) => {
   try {
-    const user = await User.findById(userId);
-    if (!user) {
-      throw { status: 404, error: 'User not found' };
-    }
+    // Update post details by ID
+    const updatedPost = await Post.findOneAndUpdate(
+      { postId },
+      { $set: { content, img, edited } },
+      { new: true }
+    );
 
-    const post = await Post.findOne({ _id: postId, authorId: user.userId });
-    if (!post) {
+    if (!updatedPost) {
       throw { status: 404, error: 'Post not found' };
     }
 
-    post.content = content || post.content;
-    post.img = img || post.img;
-    post.edited = edited || post.edited;
-
-    const updatedPost = await post.save();
     return updatedPost;
   } catch (error) {
     throw error;
   }
 };
 
-const deletePost = async (userId, postId) => {
-  try {
-    const user = await User.findById(userId);
-    if (!user) {
-      throw { status: 404, error: 'User not found' };
-    }
 
-    const post = await Post.findOne({ _id: postId, authorId: user.userId });
-    if (!post) {
+const deletePost = async (postId) => {
+  try {
+    // Delete post by ID
+    const deletedPost = await Post.findOneAndDelete({ postId });
+    if (!deletedPost) {
       throw { status: 404, error: 'Post not found' };
     }
 
-    await post.remove();
     return { message: 'Post deleted successfully' };
   } catch (error) {
     throw error;

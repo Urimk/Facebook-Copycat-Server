@@ -6,8 +6,9 @@ const userSchema = new mongoose.Schema({
     userNick: { type: String },
     userId: { type: Number, required: true, unique: true },
     userPass: { type: String, required: true },
-    friends: [{ type: mongoose.Schema.Types.ObjectId, ref: 'User' }],
-    posts: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Post' }],
+    friends: { type: [mongoose.Schema.Types.Number], default: [] },
+    friendRequests: { type: [mongoose.Schema.Types.Number], default: [] },
+    posts: { type: [mongoose.Schema.Types.ObjectId], ref: 'Post', default: [] },
 });
 
 const User = mongoose.model('User', userSchema);

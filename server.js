@@ -20,14 +20,10 @@ app.use(express.urlencoded({ extended: true }));
   next()
 });*/
 
-// Use routes
-app.use('/api/users/:id/posts', (req, res, next) => {
-  req.userId = req.params.id;
-  next();
-} ,postRoutes);
+
 app.use('/api/posts', postRoutes);
 app.use('/api/users', userRoutes);
-app.use('/api/friends', friendRoutes);
+app.use('/api/users', friendRoutes);
 //HACK!!!!!!! THINK OF A BETTER WAY
 app.use('/api/', userRoutes);
 

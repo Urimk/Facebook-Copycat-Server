@@ -6,7 +6,7 @@ const friendController = require('../controllers/friendController');
 router.get('/:id/friends', friendController.getFriends);
 
 // Add a friend
-router.post('/:id/friends/:fid', friendController.addFriend);
+router.post('/:id/friends', friendController.addFriend);
 
 // Confirm a friend request
 router.patch('/:id/friends/:fid', friendController.confirmFriendRequest);
