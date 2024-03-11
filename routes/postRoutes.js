@@ -7,12 +7,12 @@ const authMiddleware = require('../authMiddleware');
 router.get('/', authMiddleware.verifyToken, postController.getPosts);
 
 // Create a new post for a user
-router.post('/', authMiddleware.verifyToken, postController.createPost);
+router.post('/:id/posts/', authMiddleware.verifyToken, postController.createPost);
 
 // Update an existing post
-router.patch('/:pid', authMiddleware.verifyToken, postController.updatePost);
+router.patch('/:id/posts/:pid', authMiddleware.verifyToken, postController.updatePost);
 
 // Delete a post
-router.delete('/:pid', authMiddleware.verifyToken, postController.deletePost);
+router.delete('/:id/posts/:pid', authMiddleware.verifyToken, postController.deletePost);
 
 module.exports = router;
