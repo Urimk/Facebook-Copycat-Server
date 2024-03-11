@@ -1,5 +1,6 @@
 const User = require('../models/userModel');
 const jwt = require('jsonwebtoken');
+const { secret } = require('../authMiddleware');
 
 // Counter for generating unique user IDs
 let userIdCounter = 1;
@@ -13,12 +14,22 @@ const createUser = async ({ userName, userPfp, userNick, userPass }) => {
       throw new Error('User with the given userName already exists');
     }
 
+    let userId;
+    let existingID;
+    
+    // Keep incrementing userIdCounter until a unique ID is found
+    do {
+      userId = userIdCounter++;
+      // Check if the userId already exists
+      existingID = await User.findOne({ userId });
+    } while (existingID);
+
     // Create a new user with a generated ID
     const newUser = new User({
       userName,
       userPfp,
       userNick,
-      userId: userIdCounter++, // Use the counter for generating a unique ID
+      userId: userIdCounter, // Use the counter for generating a unique ID
       userPass,
     });
 
@@ -41,7 +52,7 @@ const loginUser = async ({ userName, userPass }) => {
     }
 
     // Generate a JWT
-    const token = jwt.sign({ userId: user.userId }, 'your-secret-key', { expiresIn: '1h' });
+    const token = jwt.sign({ userId: user.userId }, secret , { expiresIn: '1h' });
 
     return { token };
   } catch (error) {

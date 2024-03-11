@@ -2,7 +2,7 @@ const postService = require('../services/postService');
 
 const getPosts = async (req, res) => {
   try {
-    const { userId } = req.user;
+    const { userId } = req.userId;
     const posts = await postService.getPosts(userId);
     res.json(posts);
   } catch (error) {
@@ -13,8 +13,9 @@ const getPosts = async (req, res) => {
 
 const createPost = async (req, res) => {
   try {
-    const { id } = req.params;
-    const { content, img } = req.body;
+    const id = req.userId;
+    const content = req.body.content;
+    const img = req.body.img;
     const post = await postService.createPost(id, content, img);
     res.status(201).json(post);
   } catch (error) {
