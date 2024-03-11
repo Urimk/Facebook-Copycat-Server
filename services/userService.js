@@ -14,12 +14,22 @@ const createUser = async ({ userName, userPfp, userNick, userPass }) => {
       throw new Error('User with the given userName already exists');
     }
 
+    let userId;
+    let existingID;
+    
+    // Keep incrementing userIdCounter until a unique ID is found
+    do {
+      userId = userIdCounter++;
+      // Check if the userId already exists
+      existingID = await User.findOne({ userId });
+    } while (existingID);
+
     // Create a new user with a generated ID
     const newUser = new User({
       userName,
       userPfp,
       userNick,
-      userId: userIdCounter++, // Use the counter for generating a unique ID
+      userId: userIdCounter, // Use the counter for generating a unique ID
       userPass,
     });
 

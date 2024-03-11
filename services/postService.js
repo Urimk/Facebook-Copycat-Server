@@ -25,8 +25,18 @@ const createPost = async (userId, content, img) => {
       throw { status: 404, error: 'User not found' };
     }
 
+    let postId;
+    let existingPost;
+
+    // Keep incrementing postIdCounter until a unique postId is found
+    do {
+      postId = postIdCounter++;
+      // Check if the postId already exists
+      existingPost = await Post.findOne({ postId });
+    } while (existingPost);
+
     const newPost = new Post({
-      postId: postIdCounter++, 
+      postId,
       authorId: user.userId,
       authorName: user.userName,
       authorPfp: user.userPfp,
@@ -43,6 +53,7 @@ const createPost = async (userId, content, img) => {
     throw error;
   }
 };
+
 
 const updatePost = async (userId, postId, content, img, edited) => {
   try {
