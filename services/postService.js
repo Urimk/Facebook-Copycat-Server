@@ -44,6 +44,22 @@ const getPosts = async (userId) => {
   }
 };
 
+const getAllPosts = async (userId) => {
+  try {
+    const user = await getUserById(userId);
+    if (!user) {
+      throw { status: 404, error: 'User not found' };
+    }
+
+    const allPosts = await Post.find({ authorId: userId })
+      .sort({ postTime: -1 });
+
+    return allPosts;
+  } catch (error) {
+    throw error;
+  }
+};
+
 
 
 
@@ -123,4 +139,5 @@ module.exports = {
   createPost,
   updatePost,
   deletePost,
+  getAllPosts,
 };

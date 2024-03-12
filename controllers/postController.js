@@ -12,6 +12,18 @@ const getPosts = async (req, res) => {
   }
 };
 
+const getAllPosts = async (req, res) => {
+  try {
+    const userId = req.userId;; 
+    const allPosts = await postService.getAllPosts(userId);
+
+    res.json(allPosts);
+  } catch (error) {
+    console.error(error);
+    res.status(error.status || 500).json({ error: 'Internal Server Error' });
+  }
+};
+
 
 
 const createPost = async (req, res) => {
@@ -55,4 +67,5 @@ module.exports = {
   createPost,
   updatePost,
   deletePost,
+  getAllPosts,
 };
