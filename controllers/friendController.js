@@ -3,7 +3,7 @@ const friendService = require('../services/friendService');
 // Fetch user's friends
 const getFriends = async (req, res) => {
   try {
-    const userId = req.headers.userid;
+    const userId = req.userId;
     
     const { id: otherUserId } = req.params;
     
@@ -22,8 +22,7 @@ const getFriends = async (req, res) => {
 // Add a friend
 const addFriend = async (req, res) => {
   try {
-    const id = req.headers.userid;
-    
+    const id = req.userId;
     const { id: fid } = req.params;
     await friendService.addFriend(id, fid);
     res.json({ message: 'Friend request sent successfully' });

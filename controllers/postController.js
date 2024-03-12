@@ -14,7 +14,7 @@ const getPosts = async (req, res) => {
 
 const getAllPosts = async (req, res) => {
   try {
-    const userId = req.userId;; 
+    const userId = req.params.id;; 
     const allPosts = await postService.getAllPosts(userId);
 
     res.json(allPosts);

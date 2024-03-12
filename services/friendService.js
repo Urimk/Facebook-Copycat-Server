@@ -43,7 +43,6 @@ const addFriend = async (userId, friendId) => {
 
     // Check if friend request already sent
     if (friend.friendRequests.indexOf(userId) !== -1) {
-      throw { status: 400, message: 'Friend request already sent to this user' };
     }
     // Check if the friend request recipient is already a friend
     if (user.friends.indexOf(friendId) !== -1) {
