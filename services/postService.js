@@ -100,7 +100,7 @@ const createPost = async (userId, content, img) => {
 };
 
 
-const updatePost = async (postId, content, img, edited) => {
+const updatePost = async (requesterId, postId, content, img, edited) => {
   try {
     // Update post details by ID
     const updatedPost = await Post.findOneAndUpdate(
@@ -120,7 +120,7 @@ const updatePost = async (postId, content, img, edited) => {
 };
 
 
-const deletePost = async (postId) => {
+const deletePost = async (requesterId, postId) => {
   try {
     // Delete post by ID
     const deletedPost = await Post.findOneAndDelete({ postId });

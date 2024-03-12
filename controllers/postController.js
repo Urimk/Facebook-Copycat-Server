@@ -2,7 +2,7 @@ const postService = require('../services/postService');
 
 const getPosts = async (req, res) => {
   try {
-    const userId = req.headers.userid; 
+    const userId = req.userId; 
     const posts = await postService.getPosts(userId);
 
     res.json(posts);
