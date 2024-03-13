@@ -11,7 +11,7 @@ const getFriends = async (userId, otherUserId) => {
     }
 
     // Check if otherUserId is a friend of userId or if it is userId
-    if (otherUserId === userId || user.friends.some(friend => friend.userId === otherUserId)) {
+    if (otherUserId == userId || user.friends.some(friend => friend.userId === otherUserId)) {
       // Manually fetch friends of otherUserId
       const otherUser = await getUserById(otherUserId)
       if (!otherUser) {

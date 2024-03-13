@@ -4,15 +4,15 @@ const friendController = require('../controllers/friendController');
 const authMiddleware = require('../authMiddleware');
 
 // Fetch user's friends
-router.get('/:id/friends', friendController.getFriends);
+router.get('/:id/friends', authMiddleware.verifyToken,friendController.getFriends);
 
 // Add a friend
 router.post('/:id/friends', authMiddleware.verifyToken ,friendController.addFriend);
 
 // Confirm a friend request
-router.patch('/:id/friends/:fid', friendController.confirmFriendRequest);
+router.patch('/:id/friends/:fid', authMiddleware.verifyToken, friendController.confirmFriendRequest);
 
 // Remove a friend
-router.delete('/:id/friends/:fid', friendController.removeFriend);
+router.delete('/:id/friends/:fid',authMiddleware.verifyToken, friendController.removeFriend);
 
 module.exports = router;
