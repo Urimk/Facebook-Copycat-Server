@@ -11,7 +11,7 @@ const getFriends = async (userId, otherUserId) => {
     }
 
     // Check if otherUserId is a friend of userId or if it is userId
-    if (otherUserId === userId || user.friends.some(friend => friend.userId === otherUserId)) {
+    if (otherUserId == userId || user.friends.some(friend => friend.userId === otherUserId)) {
       // Manually fetch friends of otherUserId
       const otherUser = await getUserById(otherUserId)
       if (!otherUser) {
@@ -43,7 +43,6 @@ const addFriend = async (userId, friendId) => {
 
     // Check if friend request already sent
     if (friend.friendRequests.indexOf(userId) !== -1) {
-      throw { status: 400, message: 'Friend request already sent to this user' };
     }
     // Check if the friend request recipient is already a friend
     if (user.friends.indexOf(friendId) !== -1) {
