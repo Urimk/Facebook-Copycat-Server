@@ -19,6 +19,9 @@ router.patch('/:id', userController.updateUser);
 // Delete a user by ID
 router.delete('/:id', userController.deleteUser);
 
+// Get all of the user's posts
+router.get('/:id/posts/', authMiddleware.verifyToken, postController.getAllPosts);
+
 // Create a new post for a user
 router.post('/:id/posts/', authMiddleware.verifyToken, postController.createPost);
 
