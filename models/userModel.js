@@ -8,7 +8,7 @@ const userSchema = new mongoose.Schema({
     userPass: { type: String, required: true },
     friends: { type: [mongoose.Schema.Types.Number], default: [] },
     friendRequests: { type: [mongoose.Schema.Types.Number], default: [] },
-    posts: { type: [mongoose.Schema.Types.ObjectId], ref: 'Post', default: [] },
+    posts: { type: [mongoose.Schema.Types.Number], default: [] },
 });
 
 const User = mongoose.model('User', userSchema);
