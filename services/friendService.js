@@ -19,7 +19,7 @@ const getFriends = async (userId, otherUserId) => {
       }
 
       // Retrieve detailed friend information
-      const friendDetails = await User.find({ _id: { $in: otherUser.friends } }, 'userId userName userPfp').lean();
+      const friendDetails = await User.find({ userId: { $in: otherUser.friends } }, 'userId userName userPfp').lean();
 
       return friendDetails;
     } else {

@@ -12,37 +12,38 @@ const getPosts = async (userId) => {
       throw { status: 404, error: 'User not found' };
     }
 
-    const friendIds = user.friends ? user.friends.map(friend => friend.userId) : [];
-
+    const friendIds = user.friends ? user.friends : [];
     let posts = [];
 
-    if (friendIds.length > 0) {
-      // If there are friends, return 20 posts of friends
-      const friendPosts = await Post.find({ authorId: { $in: friendIds } })
-        .sort({ postTime: -1 })
-        .limit(20);
-
-      // Check if friendPosts is not undefined before concatenating
-      if (friendPosts) {
+    // Fetch posts from friends' posts lists
+    for (const friendId of friendIds) {
+      const friend = await getUserById(friendId);
+      if (friend && friend.posts && friend.posts.length > 0) {
+        const friendPosts = await Post.find({ postId: { $in: friend.posts } });
         posts = posts.concat(friendPosts);
       }
     }
+
+    // Include user's own posts in posts list
+    const userPosts = await Post.find({ authorId: userId })
+      .sort({ postTime: -1 })
+      .limit(20);
+    
+    posts = posts.concat(userPosts);
 
     // Additionally, get 5 latest posts of users who are not friends
     const nonFriendPosts = await Post.find({ authorId: { $nin: [...friendIds, userId] } })
       .sort({ postTime: -1 })
       .limit(5);
-
-    // Check if nonFriendPosts is not undefined before concatenating
-    if (nonFriendPosts) {
-      posts = posts.concat(nonFriendPosts);
-    }
+    
+    posts = posts.concat(nonFriendPosts);
 
     return posts;
   } catch (error) {
     throw error;
   }
 };
+
 
 const getAllPosts = async (userId) => {
   try {
@@ -91,6 +92,10 @@ const createPost = async (userId, content, img) => {
       comments: [],
       edited: false,
     });
+
+    // Add the postId to the user's list of posts
+    user.posts.push(postId);
+    await user.save();
 
     const savedPost = await newPost.save();
     return savedPost;

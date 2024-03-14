@@ -1,0 +1,29 @@
+{
+  "files": {
+    "main.css": "/static/css/main.9834dc71.css",
+    "main.js": "/static/js/main.a392094a.js",
+    "static/media/Poppins-Regular.ttf": "/static/media/Poppins-Regular.35d26b781dc5fda684cc.ttf",
+    "static/media/background1.svg": "/static/media/background1.2ea051f2d5275ce1de7b.svg",
+    "static/media/night-svgrepo-com.svg": "/static/media/night-svgrepo-com.f7ac44b07bdebdbc4416c545981007c9.svg",
+    "static/media/people-nearby-svgrepo-com.svg": "/static/media/people-nearby-svgrepo-com.8ee52f2afbdcab9a0bd44e58f2f7ef18.svg",
+    "static/media/add-friend-svgrepo-com.svg": "/static/media/add-friend-svgrepo-com.7b7527fb7bc826e1bc00f2a3a43f3e5d.svg",
+    "static/media/profile-picture-svgrepo-com.svg": "/static/media/profile-picture-svgrepo-com.3ff33040220bba300ade198e404ed989.svg",
+    "static/media/close-ellipse-svgrepo-com.svg": "/static/media/close-ellipse-svgrepo-com.99cefdd21ec3442f5b58cdfd5e9c3495.svg",
+    "static/media/send-alt-1-svgrepo-com.svg": "/static/media/send-alt-1-svgrepo-com.045352e9aa7d98994484ffb8ec3dbe38.svg",
+    "static/media/trash-xmark-alt-svgrepo-com.svg": "/static/media/trash-xmark-alt-svgrepo-com.6bd08d78953018d52713606e36af9699.svg",
+    "static/media/edit-user-left-8-svgrepo-com.svg": "/static/media/edit-user-left-8-svgrepo-com.1b75efc4d90fee41acef33b3b7f0f650.svg",
+    "static/media/logout-2-svgrepo-com.svg": "/static/media/logout-2-svgrepo-com.eb66534b08bc72a5864a5a1b628d9486.svg",
+    "static/media/upload-svgrepo-com.svg": "/static/media/upload-svgrepo-com.96918066f10466496917c6c3b7b9dfe8.svg",
+    "static/media/share-svgrepo-com.svg": "/static/media/share-svgrepo-com.5be85dcb95d5d94c08483b49f5715f3d.svg",
+    "static/media/copy-svgrepo-com.svg": "/static/media/copy-svgrepo-com.0308a5cbb40544e3291f41925b4d3aeb.svg",
+    "index.html": "/index.html",
+    "static/media/edit-svgrepo-com.svg": "/static/media/edit-svgrepo-com.eecf65e02cd3cefefc50a7d15b589183.svg",
+    "static/media/like-svgrepo-com.svg": "/static/media/like-svgrepo-com.e5e3c6f70a79fae3dd998ca48fe62454.svg",
+    "main.9834dc71.css.map": "/static/css/main.9834dc71.css.map",
+    "main.a392094a.js.map": "/static/js/main.a392094a.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.9834dc71.css",
+    "static/js/main.a392094a.js"
+  ]
+}

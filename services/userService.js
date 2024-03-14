@@ -5,7 +5,6 @@ const { secret } = require('../authMiddleware');
 // Counter for generating unique user IDs
 let userIdCounter = 1;
 
-// Create a new user
 const createUser = async ({ userName, userPfp, userNick, userPass }) => {
   try {
     // Check if the userName already exists
@@ -29,7 +28,7 @@ const createUser = async ({ userName, userPfp, userNick, userPass }) => {
       userName,
       userPfp,
       userNick,
-      userId: userIdCounter, // Use the counter for generating a unique ID
+      userId,
       userPass,
     });
 
@@ -41,6 +40,7 @@ const createUser = async ({ userName, userPfp, userNick, userPass }) => {
     throw error;
   }
 };
+
 
 // User login and token generation
 const loginUser = async ({ userName, userPass }) => {
