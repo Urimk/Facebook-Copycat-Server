@@ -46,7 +46,6 @@ const allowPost = async (content) => {
 
   try {
     const results = await Promise.all(filterPromises);
-    console.log("RETURNAL: ", results);
     return !results.includes(false); //return false is a url is blacklisted
   }
   catch (error) {
