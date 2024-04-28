@@ -1,6 +1,7 @@
 const Post = require('../models/postModel');
 const User = require('../models/userModel');
 const { getUserById } = require('./userService');
+const { allowPost } = require('./bloomService');
 
 // Counter for generating unique post IDs
 let postIdCounter = 1;
@@ -70,6 +71,9 @@ const createPost = async (userId, content, img) => {
     if (!user) {
       throw { status: 404, error: 'User not found' };
     }
+    if (!await allowPost(content)) {
+      throw { status: 403, error: 'Url not allowed'};
+    }
 
     let postId;
     let existingPost;
@@ -108,6 +112,10 @@ const createPost = async (userId, content, img) => {
 const updatePost = async (requesterId, postId, content, img, edited) => {
   try {
     // Update post details by ID
+    if (!await allowPost(content)) {
+      throw { status: 403, error: 'Url not allowed'};
+    }
+
     const updatedPost = await Post.findOneAndUpdate(
       { postId },
       { $set: { content, img, edited } },

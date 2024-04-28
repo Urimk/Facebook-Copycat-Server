@@ -5,7 +5,14 @@ const mongoose = require('mongoose');
 const userRoutes = require('./routes/userRoutes');
 const postRoutes = require('./routes/postRoutes');
 const friendRoutes = require('./routes/friendshipRoutes');
+const { initBloom } = require('./services/bloomService');
+require('dotenv').config();
 
+//initialize the bloom filter
+const initValues = process.env.INIT_VALUES;
+var urlList = process.env.URL_LIST;
+urlList = urlList.split(',');
+initBloom(initValues, urlList);
 
 
 const app = express();
