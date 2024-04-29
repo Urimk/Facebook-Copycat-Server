@@ -24,7 +24,13 @@ Download the server from [here](https://github.com/Urimk/Bloom-Filter-Server)
 
 לאחר ההורדה ניתן לשנות את הפרמטרים של הבלום פילטר בעזרת עריכת הקובץ .env שנמצא בשורש הפרוייקט. הקובץ מגיע עם הרצה לדוגמה. המשתנה הראשון מגדיר את הבלום פילטר, והשני הוא רשימה של קישורים לחסימה.
 
-לאחר ההורדה יש לפתוח טרמינל ולהכנס לתקייה Facebook-copycat-server ולהריץ
+לאחר ההורדה יש לפתוח טרמינל ולהכנס לתקייה Facebook-copycat-server 
+
+צריך להתקין את המודולים הנדרשים בעזרת הרצת
+
+    npm install
+
+ואז להריץ את השרת בעזרת
 
     node ./server.js
 
@@ -37,7 +43,11 @@ Download the server from [here](https://github.com/Urimk/Bloom-Filter-Server)
 
     Facebook-Copycat-Web/fb-web
 
-ואז להריץ
+ואז להתקין את המודולים הנדרשים בעזרת הרצת
+
+    npm install
+
+ואז להריץ את העמוד בעזרת
 
     npm start
 
