@@ -20,7 +20,7 @@ const sendMsg = async (client, msg) => {
 const allowPost = async (content) => {
   //need to check if true or false is returned if url should be blocked
 
-  const PORT = 5555;
+  const PORT = 5535;
   const HOST = '127.0.0.1';
 
   const pattern = /(https:\/\/www\.|http:\/\/www\.|https:\/\/|http:\/\/)?[a-zA-Z0-9]{2,}(\.[a-zA-Z0-9]{2,})(\.[a-zA-Z0-9]{2,})?/g;
@@ -57,7 +57,7 @@ const allowPost = async (content) => {
 
 const initBloom = async (inits, urls) => {
 
-  const PORT = 5555;
+  const PORT = 5535;
   const HOST = '127.0.0.1';
 
   const initPromise = new Promise((resolve, reject) => {
